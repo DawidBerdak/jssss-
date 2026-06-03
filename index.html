@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kino Galaxy - Automat Biletowy</title>
+</head>
+<body>
+
+    <h2>Kino „Galaxy” – Automat Biletowy</h2>
+
+    <div class="element-formularza">
+        <label for="rok">Podaj rok urodzenia:</label>
+        <input type="number" id="rok" placeholder="np. 2010">
+    </div>
+
+    <div class="element-formularza">
+        <input type="checkbox" id="regulamin">
+        <label for="regulamin">Akceptuję regulamin kina</label>
+    </div>
+
+    <button onclick="sprawdzBilet()">Kup bilet / Sprawdź</button>
+
+    <div id="wynik"></div>
+
+    <script>
+        function sprawdzBilet() {
+            let regulamin = document.getElementById("regulamin").checked;
+            let rokWpisany = document.getElementById("rok").value;
+            let elementWyniku = document.getElementById("wynik");
+
+            if (regulamin) {
+                
+                if (rokWpisany === "") {
+                    elementWyniku.innerHTML = "Proszę wpisać rok urodzenia!";
+                } else {
+                    let rok = parseInt(rokWpisany);
+
+                    let wiek = 2026 - rok;
+
+                    if (wiek < 0 || wiek > 100) {
+                        elementWyniku.innerHTML = "Podano nieprawidłowy rok urodzenia.";
+                    } 
+                    else if (wiek < 12) {
+                        elementWyniku.innerHTML = "Masz " + wiek + " lat. Przysługuje Ci bilet dziecięcy.";
+                    } 
+                    else if (wiek >= 12 && wiek <= 17) {
+                        elementWyniku.innerHTML = "Masz " + wiek + " lat. Przysługuje Ci bilet młodzieżowy.";
+                    } 
+                    else {
+                        elementWyniku.innerHTML = "Masz " + wiek + " lat. Przysługuje Ci bilet normalny.";
+                    }
+                }
+
+            } else {
+                elementWyniku.innerHTML = "Musisz zaakceptować regulamin kina.";
+            }
+        }
+    </script>
+
+</body>
+</html>
